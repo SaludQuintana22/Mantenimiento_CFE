@@ -1,0 +1,18 @@
+# ==========================================
+# CFE Mantenimiento - .gitignore
+# ==========================================
+
+# Archivos del sistema operativo y temporales
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+
+# Respaldos dinámicos generados
+Respaldo_*.sql
+
+# Entornos de desarrollo locales
+.vscode/
+.idea/

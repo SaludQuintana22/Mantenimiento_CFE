@@ -1,0 +1,552 @@
+/* ==========================================================
+   CFE - TÉRMINOS Y PRIVACIDAD (ZONA SALVATIERRA / DIVISIÓN BAJÍO)
+   Archivo: Estilos-terminos.css
+   Estilos separados y 100% responsivos (PC, Tablet y Celular)
+   ========================================================== */
+
+:root {
+    --cfe-green-header: #006633;
+    --cfe-green-header-dark: #004d26;
+    --cfe-green-primary: #007a58;
+    --cfe-green-hover: #005f44;
+    --cfe-green-accent: #78be20;
+    --cfe-light-green: #eaf6ef;
+    
+    --bg-page: #f4f6f8;
+    --bg-card: #ffffff;
+    --bg-box: #f8fafc;
+    
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.08);
+    
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ================= RESET Y BASE ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.terminos-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-page);
+    font-family: var(--font-main);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+.main-content {
+    flex: 1 0 auto;
+}
+
+/* ================= ENCABEZADO INSTITUCIONAL ================= */
+.header-cfe {
+    background: linear-gradient(135deg, var(--cfe-green-header-dark) 0%, var(--cfe-green-header) 100%) !important;
+    color: #ffffff !important;
+    border-bottom: 3px solid var(--cfe-green-accent);
+    padding: 14px 0;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: nowrap;
+}
+
+.brand-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;       /* Permite encogerse sin empujar al botón */
+    flex: 1 1 auto;
+}
+
+.brand-text {
+    min-width: 0;       /* Permite que el texto se corte con ellipsis */
+}
+
+.header-logo {
+    height: 44px;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+}
+
+.brand-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.brand-subtitle {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 400;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-actions {
+    flex-shrink: 0;     /* Blindaje: El botón NUNCA se encoge ni sale de la pantalla */
+    margin-left: 10px;
+}
+
+/* Botón Regresar */
+.btn-regresar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #ffffff !important;
+    color: var(--cfe-green-header) !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    min-height: 40px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.btn-regresar:hover {
+    background-color: #f1f5f9 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12) !important;
+}
+
+.btn-regresar:active {
+    transform: translateY(0);
+}
+/* ================= TARJETA PRINCIPAL ================= */
+.card-custom {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    transition: box-shadow 0.3s ease;
+}
+
+.page-header-box {
+    margin-bottom: 24px;
+}
+
+.badge-institutional {
+    display: inline-block;
+    background-color: var(--cfe-light-green);
+    color: var(--cfe-green-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 122, 88, 0.2);
+}
+
+.page-title {
+    font-size: 1.6rem;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin-top: 6px;
+}
+
+.page-description {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    max-width: 650px;
+    margin: 6px auto 0;
+}
+
+.cfe-divider {
+    width: 60px;
+    height: 4px;
+    background: var(--cfe-green-accent);
+    margin: 16px auto 0;
+    border-radius: 4px;
+}
+
+/* ================= PESTAÑAS (NAV-PILLS) ================= */
+.legal-tabs {
+    gap: 10px;
+}
+
+.legal-tabs .nav-link {
+    color: var(--cfe-green-header);
+    background-color: #ffffff;
+    border: 1.5px solid var(--cfe-green-header);
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.legal-tabs .nav-link:hover {
+    background-color: var(--cfe-light-green);
+    border-color: var(--cfe-green-header);
+}
+
+.legal-tabs .nav-link.active,
+.legal-tabs .show > .nav-link {
+    background-color: var(--cfe-green-header) !important;
+    border-color: var(--cfe-green-header) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(0, 102, 51, 0.25);
+}
+
+/* ================= CAJAS DE CONTENIDO LEGAL ================= */
+.content-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    border-bottom: 2px solid #eef2f6;
+}
+
+.section-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: var(--cfe-light-green);
+    color: var(--cfe-green-header);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cfe-green-header);
+    margin: 0;
+}
+
+/* Artículos Legales */
+.legal-article {
+    margin-bottom: 22px;
+}
+
+.article-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.article-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.article-text {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 0;
+}
+
+/* Listas con viñeta verde */
+.legal-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.legal-list li {
+    display: flex;
+    align-items: flex-start;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.legal-list li:last-child {
+    margin-bottom: 0;
+}
+
+.legal-list li i {
+    margin-top: 4px;
+    color: var(--cfe-green-primary);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+/* Caja de Nota / Callout */
+.callout-box {
+    background-color: #f0fdf4;
+    border-left: 4px solid var(--cfe-green-accent);
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.callout-icon {
+    color: var(--cfe-green-primary);
+    font-size: 1.2rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.callout-content {
+    font-size: 0.85rem;
+    color: #166534;
+}
+
+.callout-content strong {
+    display: block;
+    color: #14532d;
+    margin-bottom: 2px;
+}
+
+/* ================= PIE DE PÁGINA ================= */
+.footer-cfe {
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+}
+
+/* ================= RESPONSIVIDAD (MEDIA QUERIES) ================= */
+
+/* Tablets y pantallas medianas (<= 992px) */
+@media screen and (max-width: 992px) {
+    .page-title {
+        font-size: 1.4rem;
+    }
+    
+    .content-box {
+        padding: 22px;
+    }
+}
+
+/* Móviles y Tablets pequeñas (<= 768px) */
+@media screen and (max-width: 768px) {
+    .header-cfe {
+        padding: 12px 0 !important;
+    }
+    
+    .brand-title {
+        font-size: 1rem;
+    }
+    
+    .brand-subtitle {
+        font-size: 0.74rem;
+    }
+    
+    .header-logo {
+        height: 38px !important;
+    }
+    
+    .btn-regresar {
+        padding: 6px 14px;
+        font-size: 0.85rem;
+        min-height: 38px;
+    }
+
+    .card-custom {
+        border-radius: 12px;
+        padding: 20px 16px !important;
+    }
+
+    .page-title {
+        font-size: 1.25rem;
+    }
+
+    .legal-tabs {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .legal-tabs .nav-link {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        min-height: 44px;
+    }
+
+    .content-box {
+        padding: 18px 14px;
+    }
+
+    .section-title {
+        font-size: 1.1rem;
+    }
+
+    .article-title {
+        font-size: 0.95rem;
+    }
+
+    .article-text,
+    .legal-list li {
+        font-size: 0.88rem;
+    }
+}
+
+/* Celulares compactos (<= 576px) */
+@media screen and (max-width: 576px) {
+    .header-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: nowrap;
+    }
+
+    .brand-wrapper {
+        gap: 8px;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .brand-text {
+        min-width: 0;
+    }
+
+    .header-logo {
+        height: 32px !important;
+        max-width: 65px !important;
+        flex-shrink: 0;
+    }
+
+    .brand-title {
+        font-size: 0.84rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+        /* Salto de línea limpio para que NINGUNA palabra se pierda */
+    .brand-subtitle {
+        font-size: 0.68rem;
+        line-height: 1.25;
+        white-space: normal;
+        word-wrap: break-word;
+    }
+
+    .header-actions {
+        flex-shrink: 0;
+    }
+
+    .btn-regresar {
+        padding: 6px 12px;
+        font-size: 0.78rem;
+        min-height: 34px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    
+
+    .btn-regresar span {
+        display: inline;
+    }
+
+    .page-header-box {
+        margin-bottom: 20px !important;
+    }
+
+    .badge-institutional {
+        font-size: 0.7rem;
+        padding: 3px 10px;
+    }
+
+    .page-title {
+        font-size: 1.15rem;
+    }
+
+    .page-description {
+        font-size: 0.82rem;
+    }
+
+    .content-box {
+        padding: 16px 12px;
+        border-radius: 10px;
+    }
+
+    .section-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.95rem;
+    }
+
+    .section-title {
+        font-size: 1.02rem;
+    }
+
+    .article-num {
+        width: 20px;
+        height: 20px;
+        font-size: 0.7rem;
+    }
+
+    .callout-box {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .callout-icon {
+        font-size: 1rem;
+    }
+
+    .callout-content {
+        font-size: 0.78rem;
+    }
+
+    .footer-cfe p {
+        font-size: 0.72rem;
+        line-height: 1.4;
+    }
+}
