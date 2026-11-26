@@ -4,15 +4,6 @@ Proyecto de Residencia Profesional desarrollado para la Comisión Federal de Ele
 
 El propósito principal del proyecto fue sustituir el control que se llevaba en hojas de Excel por una plataforma web centralizada para administrar el mantenimiento de más de 340 equipos institucionales (computadoras, laptops, terminales portátiles de campo, CFEMáticos y CFETurnos) distribuidos en Salvatierra y sus agencias (Valle de Santiago, Yuriria, Moroleón, Acámbaro y Jaral del Progreso).
 
-¿Qué hace el sistema?
-Control de inventario: Administra los 340 equipos registrados, con filtros rápidos por número de serie, marca o responsable, y exportación a Excel.
-Programación de mantenimientos: Permite agendar citas para mantenimiento preventivo o correctivo y notifica por correo institucional al usuario responsable.
-Calendario y alertas: Monitorea las fechas de atención mediante un calendario mensual interactivo y alerta sobre mantenimientos pendientes o vencidos.
-Checklists técnicos en campo: Cuenta con formatos de revisión adaptados para computadoras de oficina y para terminales portátiles de lectura.
-Cierre automático de servicio: Al llenar el checklist, el sistema cambia automáticamente el estado a "Completado" en la base de datos y guarda la bitácora técnica.
-Reportes en PDF con firma: Genera el acta oficial de mantenimiento lista para imprimir o enviar por correo electrónico.
-Respaldo de base de datos: Incluye un botón en la configuración para descargar una copia completa de la base de datos en formato .sql en cualquier momento.
----
 
 ## 📌 Tabla de Contenidos
 1. [Descripción General](#-descripción-general)
