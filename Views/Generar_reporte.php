@@ -27,6 +27,39 @@ $hora_termino          = $request_data['hora_termino'] ?? '13:55';
 $observaciones_gen     = trim($request_data['observaciones_generales'] ?? 'Mantenimiento preventivo completado satisfactoriamente.');
 $diagnostico_ingres    = trim($request_data['diagnostico_fallas'] ?? 'Revisión general de sistema y componentes.');
 
+// Guardar los datos en sesión para que persistan en el envío AJAX del correo
+if (!isset($_POST['accion'])) {
+    $_SESSION['ultimo_reporte'] = [
+        'tipo_equipo'           => $tipo_equipo,
+        'fecha_inicio'          => $fecha_inicio,
+        'region'                => $region,
+        'tipo_mant'             => $tipo_mant,
+        'tecnico'               => $tecnico_seleccionado,
+        'responsable_equipo'    => $responsable_ingresado,
+        'num_equipo'            => $num_equipo_ingres,
+        'num_serie'             => $num_serie_ingres,
+        'num_inventario'        => $num_inventario_ingres,
+        'hora_inicio'           => $hora_inicio,
+        'hora_termino'          => $hora_termino,
+        'observaciones'         => $observaciones_gen,
+        'diagnostico'           => $diagnostico_ingres
+    ];
+} elseif (isset($_SESSION['ultimo_reporte'])) {
+    $tipo_equipo           = $_SESSION['ultimo_reporte']['tipo_equipo'] ?? $tipo_equipo;
+    $fecha_inicio          = $_SESSION['ultimo_reporte']['fecha_inicio'] ?? $fecha_inicio;
+    $region                = $_SESSION['ultimo_reporte']['region'] ?? $region;
+    $tipo_mant             = $_SESSION['ultimo_reporte']['tipo_mant'] ?? $tipo_mant;
+    $tecnico_seleccionado  = $_SESSION['ultimo_reporte']['tecnico'] ?? $tecnico_seleccionado;
+    $responsable_ingresado = $_SESSION['ultimo_reporte']['responsable_equipo'] ?? $responsable_ingresado;
+    $num_equipo_ingres     = $_SESSION['ultimo_reporte']['num_equipo'] ?? $num_equipo_ingres;
+    $num_serie_ingres      = $_SESSION['ultimo_reporte']['num_serie'] ?? $num_serie_ingres;
+    $num_inventario_ingres = $_SESSION['ultimo_reporte']['num_inventario'] ?? $num_inventario_ingres;
+    $hora_inicio           = $_SESSION['ultimo_reporte']['hora_inicio'] ?? $hora_inicio;
+    $hora_termino          = $_SESSION['ultimo_reporte']['hora_termino'] ?? $hora_termino;
+    $observaciones_gen     = $_SESSION['ultimo_reporte']['observaciones'] ?? $observaciones_gen;
+    $diagnostico_ingres    = $_SESSION['ultimo_reporte']['diagnostico'] ?? $diagnostico_ingres;
+}
+
 // ==========================================================
 // REGISTRO Y ACTUALIZACIÓN EN BASE DE DATOS (CONCLUIR SERVICIO)
 // ==========================================================
@@ -135,11 +168,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion']) && $_POST['
     $mail = new PHPMailer\PHPMailer\PHPMailer(true);
 
     try {
-            $mail->isSMTP();
-        $mail->Host       = 'smtp-mail.outlook.com';
+        $mail->isSMTP();
+        $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'mantenimientos.tics@outlook.es'; 
-        $mail->Password   = '••••••••••••••••'; // Clave de acceso protegida
+        $mail->Username   = '090609az04@gmail.com'; 
+        $mail->Password   = 'erweuvtrtyibzyxy';
         $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
         $mail->CharSet    = 'UTF-8';
@@ -152,9 +185,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion']) && $_POST['
             )
         );
 
-        $mail->setFrom('mantenimientos.tics@outlook.es', 'Israel Olvera Lopez - CFE Mantenimiento TIC');
+        $mail->setFrom('090609az04@gmail.com', 'Israel Olvera Lopez - CFE Mantenimiento TIC');
         $mail->addReplyTo('mantenimientos.tics@outlook.es', 'Israel Olvera Lopez');
         $mail->addAddress($email_destino);
+        $mail->isHTML(true);
         $mail->Subject = "=?UTF-8?B?" . base64_encode("📄 Reporte Oficial de Mantenimiento con PDF Adjunto: {$tipo_equipo} [{$num_serie_ingres}] - CFE") . "?=";
 
         $mail->Body = '
@@ -204,8 +238,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion']) && $_POST['
 
         $mail->send();
         echo json_encode(['exito' => true, 'mensaje' => "El reporte y su archivo PDF oficial fueron enviados exitosamente a: $email_destino"]);
-    } catch (Exception $e) {
-        echo json_encode(['exito' => false, 'mensaje' => "Error al enviar el correo: " . $mail->ErrorInfo]);
+    } catch (\Throwable $e) {
+        $error_detalle = !empty($mail->ErrorInfo) ? $mail->ErrorInfo : $e->getMessage();
+        echo json_encode(['exito' => false, 'mensaje' => "Error al enviar el correo: " . $error_detalle]);
     }
     exit();
 }
